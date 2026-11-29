@@ -133,7 +133,7 @@ pub(crate) fn wait_for_with<T>(
 
 /// The identity the run expects, from the ConfigMap `gke-test-env`.
 pub(crate) struct Expected {
-    /// Version `defer --version` reports, for example `0.4.13`.
+    /// Version `defer --version` reports, for example `0.4.14`.
     pub(crate) version: String,
     /// First 8 hex of the commit the image was built from. The server image
     /// is built without `.git` in its context, so the binary itself reports

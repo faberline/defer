@@ -9,7 +9,7 @@ members = ["crates/*"]
 # defer releases independently (defer@<version> tags). Every member inherits
 # this version; build.sh and the release scripts read the first
 # column-0 `version = "` line of this file.
-version = "0.4.13"
+version = "0.4.14"
 edition = "2021"
 authors = ["Faberline contributors"]
 license = "MIT"

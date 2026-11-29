@@ -630,7 +630,7 @@ def self_test() -> None:
         # --- gke-acceptance backend (defer) --------------------------------
         app = "defer"
         base = tmp / app
-        candidate = fixture_candidate(app, "0.4.13", commit)
+        candidate = fixture_candidate(app, "0.4.14", commit)
         image = f"{IMAGE_OWNER}/{app}@{candidate['image']['root_digest']}"
         manifest_path = base / "final-candidate-manifest.json"
         _write_json(manifest_path, candidate)
@@ -722,7 +722,7 @@ def self_test() -> None:
         mutated_manifest("candidate job missing", lambda c: c["jobs"].pop(f"{app}-release-gates"))
         mutated_manifest("root equals amd64", lambda c: c["image"].update(root_digest=c["image"]["amd64_digest"]))
         mutated_manifest("foreign image repository", lambda c: c["image"].update(repository=f"{IMAGE_OWNER}/relay"))
-        mutated_manifest("tag mismatch", lambda c: c.update(tag=f"{app}@0.4.14"))
+        mutated_manifest("tag mismatch", lambda c: c.update(tag=f"{app}@0.4.15"))
         mutated_manifest("built from a branch", lambda c: c.update(source_ref="refs/heads/feature"))
         mutated_manifest("candidate tag not run scoped", lambda c: c.update(candidate_tag="release-candidate-1-1"))
         mutated_manifest("extra target", lambda c: c["artifacts"].append(dict(c["artifacts"][0], target="aarch64-apple-darwin")))
