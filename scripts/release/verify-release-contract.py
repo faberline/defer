@@ -68,7 +68,7 @@ APPS: Dict[str, App] = {
     "defer": shared_app("defer", TWO_TARGETS, "gke-acceptance"),
 }
 FIXTURE_APPS = ("defer",)
-FIXTURE_VERSION = {"defer": "0.4.13"}
+FIXTURE_VERSION = {"defer": "0.4.14"}
 
 
 # --- helpers -----------------------------------------------------------------

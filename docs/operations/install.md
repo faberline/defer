@@ -12,10 +12,10 @@ The image is `ghcr.io/faberline/defer:0.4.13`; the tag `latest` points to it.
 Pull it with `docker pull ghcr.io/faberline/defer:0.4.13`. `defer --version`
 prints `0.4.13` for a build from `main` at that release.
 
-You can still build from source. The images named `defer:0.4.13` in `k8s/` are
+You can still build from source. The images named `defer:0.4.14` in `k8s/` are
 only local tags: build and load them yourself, or replace them with
-`ghcr.io/faberline/defer:0.4.13`. The from-source image is built with
-`docker build -f Dockerfile -t defer:0.4.13 .`.
+`ghcr.io/faberline/defer:0.4.14`. The from-source image is built with
+`docker build -f Dockerfile -t defer:0.4.14 .`.
 
 ## Build the binary
 
@@ -96,7 +96,7 @@ an operator image.
    target/release/defer k8s crd render | kubectl apply -f -
    ```
 
-2. Set `image:` in `k8s/operator/deployment.yaml` to `ghcr.io/faberline/defer:0.4.13`
+2. Set `image:` in `k8s/operator/deployment.yaml` to `ghcr.io/faberline/defer:0.4.14`
    (or to your own build), then apply the operator:
 
    ```bash
@@ -112,7 +112,7 @@ an operator image.
    apply it:
 
    ```bash
-   target/release/defer k8s instance render --profile prod --name defer --namespace production --image ghcr.io/faberline/defer:0.4.13 --out defer.yaml
+   target/release/defer k8s instance render --profile prod --name defer --namespace production --image ghcr.io/faberline/defer:0.4.14 --out defer.yaml
    ```
 
    Use your own image name when you build from source.
