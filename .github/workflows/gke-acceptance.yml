@@ -157,10 +157,10 @@ jobs:
       # The aw checkout supplies the suite scripts. Its pin is the same as
       # the aw reusable workflow that gke-test.yml calls.
       - name: Check out faberline/aw scripts
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned as in faberline/aw gke-test.yml@34bc159
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # pinned as in faberline/aw gke-test.yml@925eee5
         with:
           repository: faberline/aw
-          ref: 34bc159de279a702adde601056723c67416d8487
+          ref: 925eee5ec1ae48b61e6abb27a77c4f6c1e97e123
           path: .gke-test-aw
           # run.sh reads pools.yaml to check which pools this repository owns.
           sparse-checkout: |
@@ -175,13 +175,13 @@ jobs:
 
       # Values from `terraform -chdir=infra/gke-test output` in faberline/aw.
       - name: Sign in to GCP (Workload Identity Federation)
-        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # pinned as in faberline/aw gke-test.yml@34bc159
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # pinned as in faberline/aw gke-test.yml@925eee5
         with:
           workload_identity_provider: projects/406744653021/locations/global/workloadIdentityPools/faberline-github/providers/github-oidc
           service_account: gke-test-defer@axiom-502607.iam.gserviceaccount.com
 
       - name: Set up gcloud
-        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # pinned as in faberline/aw gke-test.yml@34bc159
+        uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # pinned as in faberline/aw gke-test.yml@925eee5
         with:
           install_components: gke-gcloud-auth-plugin
 

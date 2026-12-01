@@ -242,9 +242,9 @@ jobs:
       id-token: write
       contents: read
       packages: read
-    uses: faberline/aw/.github/workflows/gke-test.yml@34bc159de279a702adde601056723c67416d8487
+    uses: faberline/aw/.github/workflows/gke-test.yml@925eee5ec1ae48b61e6abb27a77c4f6c1e97e123
     with:
-      aw-ref: 34bc159de279a702adde601056723c67416d8487
+      aw-ref: 925eee5ec1ae48b61e6abb27a77c4f6c1e97e123
       image: ${{ needs.resolve.outputs.image }}
       image-name: ghcr.io/faberline/defer
       namespace: defer
