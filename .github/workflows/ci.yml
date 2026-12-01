@@ -53,7 +53,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo install --locked --git https://github.com/faberline/aw --rev 34bc159de279a702adde601056723c67416d8487 --root "$RUNNER_TEMP/aw" aw
+          cargo install --locked --git https://github.com/faberline/aw --rev 925eee5ec1ae48b61e6abb27a77c4f6c1e97e123 --root "$RUNNER_TEMP/aw" aw
           echo "$RUNNER_TEMP/aw/bin" >> "$GITHUB_PATH"
       - name: Run Defer tests
         shell: bash
@@ -130,7 +130,7 @@ jobs:
         with:
           tool: cargo-llvm-cov@0.9.1
       - run: cargo llvm-cov --workspace --locked --json --summary-only --output-path target/coverage.json
-      - uses: faberline/aw/.github/actions/coverage@34bc159de279a702adde601056723c67416d8487 # S8
+      - uses: faberline/aw/.github/actions/coverage@925eee5ec1ae48b61e6abb27a77c4f6c1e97e123 # S8
         with:
           summary: target/coverage.json
 
@@ -308,9 +308,9 @@ jobs:
       id-token: write
       contents: read
       packages: read
-    uses: faberline/aw/.github/workflows/gke-test.yml@34bc159de279a702adde601056723c67416d8487
+    uses: faberline/aw/.github/workflows/gke-test.yml@925eee5ec1ae48b61e6abb27a77c4f6c1e97e123
     with:
-      aw-ref: 34bc159de279a702adde601056723c67416d8487
+      aw-ref: 925eee5ec1ae48b61e6abb27a77c4f6c1e97e123
       image: ${{ needs.e2e-resolve.outputs.image }}
       image-name: ghcr.io/faberline/defer
       namespace: defer
