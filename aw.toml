@@ -19,6 +19,13 @@ codegen.profile = "rust/score-crate"
 line = 83.28   # the measured value when it was last raised
 target = 100     # fixed
 
+[standards.core_reuse]
+# Old pin on purpose: relay still uses core v0.4.14, so defer keeps
+# raft-runtime-v0414 for wire compatibility with relay (Cargo.toml, line 37).
+intentional_old_pins = [
+  { name = "raft-runtime-v0414", reason = "wire compatibility with relay, which still uses core v0.4.14" },
+]
+
 [release.apps.defer]
 targets = ["x86_64-unknown-linux-musl", "aarch64-unknown-linux-musl"]
 compatibility_line = "- Compatibility: no HTTP, CLI, wire format, on-disk format, or Kubernetes manifest shape changed in this release."
