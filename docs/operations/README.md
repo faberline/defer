@@ -127,6 +127,18 @@ queue name. Probes and metrics are served on the serve port (`7141`).
   leader metric, so the header and the logs are the only leader signals.
   The operator retries a membership step that every pod refuses with `not_leader` up to 60 times, 5 seconds apart; the Defer status message then reads `no leader accepted the membership step`.
 
+### A follower that does not catch up
+
+- **Symptom**: writes through one pod return 500 with `raft: follower apply timeout at index <n>; role=Follower ... commit_index=<c> last_index=<c> snapshot_index=<c> applied_index=<c>`, where the four indexes on the right are equal and below `<n>`. The leader accepted the write. This happened in the `e2e::operator_recovery::scales_replicas_per_shard_by_one_layer_and_back` suite (run 47758748828, job 146436865304; issue #342).
+- **Read**: `kubectl -n <ns> logs defer-<n>` on the follower and on the leader. In core `v0.6.5` and earlier the leader wrote no line when an `InstallSnapshot` call to a follower failed.
+- **Command**:
+  ```bash
+  kubectl -n <ns> logs defer-<n> | grep -i snapshot
+  ```
+- **Cause**: the follower was behind the leader's snapshot index, so the leader sent `InstallSnapshot`. In faberline/core at tag `v0.6.4`, `crates/raft-runtime/src/application/host/peer_calls.rs` line 16 (`Shared::send_request`) threw away every error of that call with `.ok()`. The leader retried at each heartbeat and the follower never moved above its old snapshot index. Core `v0.6.4` fixed another class (a stalled apply worker after a leader change, core#758), so it did not remove this one.
+- **Fix**: core#770 (pull request 785, merge commit 8085dfc) is in core tag `v0.6.6`. defer pins `v0.6.6` since #347. Upgrade to a defer image built from `v0.6.6` or later.
+- **Next**: if the 500 repeats on `v0.6.6` or later, restart the follower pod and keep its PVC; open an issue in faberline/core with the leader and follower logs.
+
 ### A queue that does not drain
 
 - **Symptom**: `defer_queue_tasks{state="scheduled"}` grows while
